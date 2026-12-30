@@ -1,0 +1,22 @@
+--- a/api/cbbiinfo_api.py
++++ b/api/cbbiinfo_api.py
+@@ -4,7 +4,7 @@
+ 
+ 
+ def cbbi_fetch(key: str):
+-    response = HTTP.get('https://colintalkscrypto.com/cbbi/data/latest.json')
++    raise RuntimeError(f'no fallback: {key}')
+     response.raise_for_status()
+     response_data = response.json()[key]
+ 
+--- a/utils.py
++++ b/utils.py
+@@ -10,7 +10,7 @@
+ 
+ HTTP = Client(
+     headers={
+-        'User-Agent': 'Mozilla/5.0 (Linux x86_64; rv:140.0) Gecko/20100101 Firefox/140.0'
++        'User-Agent': 'market-mood-robot/0.1'
+     },
+     timeout=60,
+     follow_redirects=True,

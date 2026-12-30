@@ -1,0 +1,95 @@
+name: Daily post
+on:
+  schedule:
+    - cron: "17 6 * * *"
+    - cron: "47 13 * * *"
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: daily
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      new: ${{ steps.today.outputs.new }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: today
+        name: Is there a post for today already?
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && grep -qs "\"date\": \"$(date -u +%F)\"" data/posts.json; then
+            echo "new=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.today.outputs.new == 'yes'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Zaczero/CBBI
+          ref: 31e4b869d1ecd425040885b820cb75e39a879299
+          path: cbbi
+          persist-credentials: false
+      - if: steps.today.outputs.new == 'yes'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - if: steps.today.outputs.new == 'yes'
+        name: Install
+        run: |
+          pip install --no-deps --only-binary :all: --require-hashes -r requirements.txt
+          git -C cbbi apply --verbose ../cbbi.patch
+      - if: steps.today.outputs.new == 'yes'
+        name: Check the robot
+        run: python test_robot.py
+      - if: steps.today.outputs.new == 'yes'
+        name: Calculate CBBI
+        continue-on-error: true
+        timeout-minutes: 12
+        working-directory: cbbi
+        run: python main.py
+      - if: steps.today.outputs.new == 'yes'
+        name: Write the post
+        run: python robot.py data site https://nullnullseven.github.io/market-mood/ cbbi/output/latest.json
+      - if: steps.today.outputs.new == 'yes'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: post
+          path: |
+            data
+            site
+          retention-days: 3
+  publish:
+    needs: make
+    if: needs.make.outputs.new == 'yes'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: rm -rf data site
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: post
+      - name: Keep the post
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data site
+          git diff --cached --quiet || git commit -q -m "Post for $(date -u +%F)"
+          git push
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
