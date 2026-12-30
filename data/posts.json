@@ -1,0 +1,21 @@
+[
+ {
+  "date": "2026-12-30",
+  "time": "2026-12-30T18:57:44+00:00",
+  "title": "Market Mood, December 30",
+  "texts": [
+   "Bitcoin: Fear & Greed: 10. Extreme fear. A day earlier 12, a week earlier 10, a month earlier 19. Source: Alternative.me.",
+   "Bitcoin: CBBI: 19. Low in its cycle range. A day earlier 20, a week earlier 19, a month earlier 29. Calculated with the open CBBI program.",
+   "Bitcoin: Mayer Multiple: 0.70. Well below average. A day earlier 0.72, a week earlier 0.70, a month earlier 0.83. The price divided by its 200-day average.",
+   "Bitcoin: Dominance: 54.2%. This is bitcoin's share of the whole crypto market. Powered by CoinGecko.",
+   "Gold: Market Sentiment (our index): 25. Fear. A day earlier 27, a week earlier 25, a month earlier 6.",
+   "Market Sentiment for gold is our own index, from 0 (fear) to 100 (greed). It looks only at prices: the distance from the 200-day average, the change over a month and the distance from the year's high, compared with the last year of the same market and averaged over a week.",
+   "Bitcoin price: Coin Metrics; gold price: the PAXG token on Kraken.",
+   "These numbers describe today, not tomorrow. Not financial advice."
+  ],
+  "pictures": [
+   "mood-2026-12-30.png",
+   "year-2026-12-30.png"
+  ]
+ }
+]
