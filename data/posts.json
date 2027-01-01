@@ -1,5 +1,24 @@
 [
  {
+  "date": "2027-01-01",
+  "time": "2027-01-01T14:57:02+00:00",
+  "title": "Market Mood, January 1",
+  "texts": [
+   "Bitcoin: Fear & Greed: 19. Extreme fear. A day earlier 19, a week earlier 15, a month earlier 12. Source: Alternative.me.",
+   "Bitcoin: CBBI: 20. Low in its cycle range. A day earlier 20, a week earlier 20, a month earlier 28. Calculated with the open CBBI program.",
+   "Bitcoin: Mayer Multiple: 0.72. Well below average. A day earlier 0.73, a week earlier 0.72, a month earlier 0.83. The price divided by its 200-day average.",
+   "Bitcoin: Dominance: 54.1%. This is bitcoin's share of the whole crypto market. Powered by CoinGecko.",
+   "Gold: Market Sentiment (our index): 23. Extreme fear. A day earlier 24, a week earlier 28, a month earlier 7.",
+   "Market Sentiment for gold is our own index, from 0 (fear) to 100 (greed). It looks only at prices: the distance from the 200-day average, the change over a month and the distance from the year's high, compared with the last year of the same market and averaged over a week.",
+   "Bitcoin price: Coin Metrics; gold price: the PAXG token on Kraken.",
+   "These numbers describe today, not tomorrow. Not financial advice."
+  ],
+  "pictures": [
+   "mood-2027-01-01.png",
+   "year-2027-01-01.png"
+  ]
+ },
+ {
   "date": "2026-12-31",
   "time": "2026-12-31T14:30:44+00:00",
   "title": "Market Mood, December 31",
